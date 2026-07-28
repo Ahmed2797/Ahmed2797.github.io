@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanvir Ahmed — AI / ML / Computer Vision</title>
+<meta name="description" content="Portfolio of Tanvir Ahmed — Deep Learning, Machine Learning, Computer Vision, NLP, MLOps & GenAI projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0f0d;
+    --panel:#0f1613;
+    --panel-2:#121b17;
+    --line:#233028;
+    --text:#e7f0ec;
+    --text-dim:#8fa39a;
+    --phosphor:#5EEAD4;
+    --phosphor-dim:#2f6e63;
+    --amber:#FFB020;
+    --danger:#ff6b5e;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--phosphor); color:#04110d;}
+
+  /* faint scan grid background */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(94,234,212,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(94,234,212,0.035) 1px, transparent 1px);
+    background-size: 42px 42px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  .display{ font-family:'Space Grotesk', sans-serif; }
+
+  a{ color:inherit; }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 6vw;
+    background:rgba(10,15,13,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700; font-size:1.05rem; letter-spacing:0.02em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--phosphor);
+    box-shadow:0 0 8px var(--phosphor);
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+
+  nav{ display:flex; gap:28px; font-family:'IBM Plex Mono',monospace; font-size:0.82rem; }
+  nav a{ text-decoration:none; color:var(--text-dim); transition:color .2s; }
+  nav a:hover{ color:var(--phosphor); }
+
+  section{ position:relative; z-index:1; padding:0 6vw; }
+
+  /* HERO */
+  .hero{
+    min-height:88vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:60px; padding-bottom:60px;
+  }
+  .hero-eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--phosphor); font-size:0.8rem;
+    letter-spacing:0.12em; text-transform:uppercase;
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .hero-eyebrow .cursor{
+    display:inline-block; width:8px; height:14px; background:var(--phosphor);
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{opacity:0;} }
+
+  .hero h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(2.4rem, 6.4vw, 5.2rem);
+    line-height:1.02;
+    margin:0 0 22px 0;
+    max-width:16ch;
+  }
+  .hero h1 .accent{ color:var(--phosphor); }
+
+  .hero-sub{
+    max-width:52ch; color:var(--text-dim);
+    font-size:1.05rem; margin-bottom:36px;
+  }
+  .hero-sub b{ color:var(--text); font-weight:600; }
+
+  .cta-row{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    font-family:'IBM Plex Mono',monospace; font-size:0.85rem;
+    padding:12px 22px; border-radius:2px; text-decoration:none;
+    border:1px solid var(--line);
+    display:inline-flex; align-items:center; gap:8px;
+    transition:border-color .2s, background .2s;
+  }
+  .btn-primary{ background:var(--phosphor); color:#04110d; border-color:var(--phosphor); font-weight:600; }
+  .btn-primary:hover{ background:#7ff3de; }
+  .btn-ghost:hover{ border-color:var(--phosphor); color:var(--phosphor); }
+
+  /* scan readout strip */
+  .readout{
+    margin-top:56px;
+    border:1px solid var(--line);
+    background:var(--panel);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+  }
+  .readout div{
+    padding:14px 18px;
+    border-right:1px solid var(--line);
+  }
+  .readout div:last-child{ border-right:none; }
+  .readout .k{ color:var(--text-dim); display:block; margin-bottom:4px; }
+  .readout .v{ color:var(--phosphor); }
+
+  /* SECTION HEADERS */
+  .sec-head{ margin-bottom:44px; padding-top:100px; }
+  .sec-tag{
+    font-family:'IBM Plex Mono',monospace; color:var(--amber);
+    font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase;
+    margin-bottom:10px; display:block;
+  }
+  .sec-title{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(1.6rem,3.4vw,2.4rem); margin:0; }
+
+  /* ABOUT */
+  .about-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px;
+    padding-bottom:100px; align-items:start;
+  }
+  .about-text p{ color:var(--text-dim); font-size:1rem; margin-bottom:18px; max-width:60ch; }
+  .about-text p b{ color:var(--text); font-weight:600;}
+
+  .stack-panel{
+    border:1px solid var(--line); background:var(--panel); padding:26px;
+  }
+  .stack-panel .label{ font-family:'IBM Plex Mono',monospace; color:var(--phosphor); font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:16px; display:block; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-family:'IBM Plex Mono',monospace; font-size:0.78rem;
+    border:1px solid var(--line); padding:6px 10px; color:var(--text-dim);
+  }
+
+  /* PROJECTS — annotation card grid */
+  .projects{ padding-bottom:100px; }
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:22px;
+  }
+  .card{
+    position:relative;
+    border:1px solid var(--line);
+    background:var(--panel);
+    padding:26px 22px 22px 22px;
+    transition:border-color .25s, transform .25s;
+  }
+  .card:hover{ border-color:var(--phosphor); transform:translateY(-3px); }
+
+  /* corner brackets, like a detection box */
+  .card::before,.card::after{
+    content:""; position:absolute; width:14px; height:14px;
+    border-color:var(--phosphor-dim); transition:border-color .25s;
+  }
+  .card::before{ top:-1px; left:-1px; border-top:2px solid; border-left:2px solid; }
+  .card::after{ bottom:-1px; right:-1px; border-bottom:2px solid; border-right:2px solid; }
+  .card:hover::before,.card:hover::after{ border-color:var(--phosphor); }
+
+  .card-tag{
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem;
+    color:var(--phosphor); letter-spacing:0.06em;
+    display:flex; justify-content:space-between; margin-bottom:14px;
+  }
+  .card h3{
+    font-family:'Space Grotesk',sans-serif; font-size:1.15rem; margin:0 0 10px 0;
+  }
+  .card p{ color:var(--text-dim); font-size:0.92rem; margin:0 0 18px 0; }
+  .card-link{
+    font-family:'IBM Plex Mono',monospace; font-size:0.78rem;
+    text-decoration:none; color:var(--text);
+    display:inline-flex; align-items:center; gap:6px;
+    border-bottom:1px solid var(--line); padding-bottom:2px;
+  }
+  .card-link:hover{ color:var(--phosphor); border-color:var(--phosphor); }
+
+  /* CONTACT */
+  .contact{ padding-bottom:120px; }
+  .contact-panel{
+    border:1px solid var(--line); background:var(--panel);
+    padding:52px 6vw; margin:0 -6vw;
+    display:flex; flex-direction:column; align-items:flex-start; gap:26px;
+  }
+  .contact-panel h2{
+    font-family:'Space Grotesk',sans-serif; font-weight:700;
+    font-size:clamp(1.8rem,4vw,3rem); margin:0; max-width:16ch;
+  }
+  .contact-panel h2 .accent{ color:var(--phosphor); }
+  .contact-links{ display:flex; gap:14px; flex-wrap:wrap; }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:24px 6vw; display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace; font-size:0.76rem; color:var(--text-dim);
+    position:relative; z-index:1; flex-wrap:wrap; gap:10px;
+  }
+
+  @media (max-width:760px){
+    nav{ display:none; }
+    .about-grid{ grid-template-columns:1fr; }
+    .readout{ grid-template-columns:repeat(2,1fr); }
+    .readout div:nth-child(2){ border-right:none; }
+    .contact-panel{ padding:40px 6vw; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span class="dot"></span> TANVIR<span class="mono" style="color:var(--text-dim);font-weight:400;">.AHMED</span></div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <a href="https://github.com/Ahmed2797" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">MODEL LOADED · TANVIR_AHMED.PT <span class="cursor"></span></div>
+  <h1>Detecting patterns<br>across <span class="accent">pixels,</span><br>text &amp; data.</h1>
+  <p class="hero-sub">I'm <b>Tanvir Ahmed</b>, an AI &amp; ML engineer based in Bangladesh, learning and building in <b>Deep Learning, Computer Vision, NLP, MLOps</b> and <b>Generative AI</b> — one end-to-end project at a time.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#projects">View projects</a>
+    <a class="btn btn-ghost" href="#contact">Get in touch</a>
+  </div>
+
+  <div class="readout">
+    <div><span class="k">STATUS</span><span class="v">ACTIVELY LEARNING</span></div>
+    <div><span class="k">REPOS</span><span class="v">52 ON GITHUB</span></div>
+    <div><span class="k">FOCUS</span><span class="v">CV · NLP · MLOPS</span></div>
+    <div><span class="k">BASE</span><span class="v">BANGLADESH</span></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-head">
+    <span class="sec-tag">01 · About</span>
+    <h2 class="sec-title">Training on real problems, not just tutorials.</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <b>learning AI &amp; ML engineer</b> who builds full pipelines rather than isolated notebooks — from data and model training through to <b>Docker</b> containers and <b>AWS</b> deployment. My work spans <b>medical imaging</b>, retrieval-augmented generation, and classic ML deployment problems.</p>
+      <p>I'm currently deepening my skills in <b>MLOps</b> and <b>Generative AI</b>, aiming to build scalable, real-world AI systems. I'm always open to collaborating on Deep Learning, Computer Vision, and GenAI projects.</p>
+    </div>
+    <div class="stack-panel">
+      <span class="label">Languages &amp; Tools</span>
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">PyTorch</span>
+        <span class="chip">TensorFlow</span>
+        <span class="chip">OpenCV</span>
+        <span class="chip">FastAPI</span>
+        <span class="chip">Docker</span>
+        <span class="chip">AWS</span>
+        <span class="chip">Linux</span>
+        <span class="chip">LangChain</span>
+        <span class="chip">Pinecone</span>
+        <span class="chip">MLflow</span>
+        <span class="chip">Scikit-learn</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="projects">
+  <div class="sec-head">
+    <span class="sec-tag">02 · Projects</span>
+    <h2 class="sec-title">Pinned repositories</h2>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-tag"><span>AI-MEDICAL-ASSISTANT</span><span>conf 0.97</span></div>
+      <h3>AI Medical Assistant</h3>
+      <p>AI-powered medical chatbot using RAG architecture for accurate healthcare responses — built with LLMs and Pinecone vector search, deployed on AWS.</p>
+      <a class="card-link" href="https://github.com/Ahmed2797/AI-Medical-Assistant" target="_blank" rel="noopener">View repo →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-tag"><span>PNEUMOOPS-AI</span><span>conf 0.95</span></div>
+      <h3>PneumoOps-AI</h3>
+      <p>Pneumonia detection from chest X-rays, deployed as a scalable, end-to-end cloud service on AWS — from model training to production inference.</p>
+      <a class="card-link" href="https://github.com/Ahmed2797/PneumoOps-AI" target="_blank" rel="noopener">View repo →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-tag"><span>MULTI-MODAL-RAG</span><span>conf 0.93</span></div>
+      <h3>AI Multi-Model RAG</h3>
+      <p>A multi-modal Retrieval-Augmented Generation system bridging static PDFs and interactive AI — reading beyond plain text.</p>
+      <a class="card-link" href="https://github.com/Ahmed2797/AI-Multi-Model-RAG" target="_blank" rel="noopener">View repo →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-tag"><span>SHIPMENT-PRICE-ML</span><span>conf 0.92</span></div>
+      <h3>Shipment Price Prediction</h3>
+      <p>End-to-end ML system for shipment price prediction using Scikit-learn, FastAPI, Docker, and AWS — with real-time prediction capability.</p>
+      <a class="card-link" href="https://github.com/Ahmed2797/Shipment-Price-Prediction-System-ML-AWS-" target="_blank" rel="noopener">View repo →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-tag"><span>DEEP-LEARNING-E2E</span><span>conf 0.90</span></div>
+      <h3>End-to-End Deep Learning</h3>
+      <p>A deep learning model for binary image classification, built and structured as a complete, deployable project rather than a one-off notebook.</p>
+      <a class="card-link" href="https://github.com/Ahmed2797/End-To-End-Deep-Learning-Project" target="_blank" rel="noopener">View repo →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-tag"><span>PY-INTERVIEWS</span><span>conf 0.88</span></div>
+      <h3>Python Interviews: Basic → Advanced</h3>
+      <p>A structured collection of Python interview questions and solutions, ranging from fundamentals to advanced concepts.</p>
+      <a class="card-link" href="https://github.com/Ahmed2797/Interviews-Python-Basic-To-Advanced" target="_blank" rel="noopener">View repo →</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="contact-panel">
+    <span class="sec-tag" style="margin-bottom:-10px;">03 · Contact</span>
+    <h2>Let's build something <span class="accent">real</span> together.</h2>
+    <p style="color:var(--text-dim); max-width:50ch; margin:0;">Open to collaborating on Deep Learning, Computer Vision, and GenAI projects — reach out on any channel below.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:tanvirahmed754575@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/tanvir-ahmed-9a776a361/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/Ahmed2797" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-ghost" href="https://www.facebook.com/tanvir.ahmed.36928/" target="_blank" rel="noopener">Facebook ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Tanvir Ahmed</span>
+  <span>Built with HTML, CSS &amp; a little curiosity.</span>
+</footer>
+
+</body>
+</html>
